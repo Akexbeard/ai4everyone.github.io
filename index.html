@@ -1,4 +1,4 @@
-<index html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
@@ -44,7 +44,6 @@
     .page { display: none; }
     .page.show { display: block; }
 
-    /* ===== Главная ===== */
     .hero { text-align: center; padding: 4.5rem 0 3rem; }
     .hero h1 { font-size: clamp(1.9rem, 4.5vw, 3rem); margin: 0 0 1.2rem; color: var(--accent); line-height: 1.25; }
     .hero .tagline { color: var(--muted); font-size: 1rem; max-width: 720px; margin: 0 auto; }
@@ -99,7 +98,6 @@
     .donate-box .copy-btn { position: absolute; right: .6rem; top: 50%; transform: translateY(-50%); }
     .warning { font-size: .85rem; color: var(--muted); text-align: left; max-width: 640px; margin: 0 auto; }
 
-    /* ===== Уроки ===== */
     .lesson { max-width: 760px; }
     .lesson-head { padding: 3rem 0 1rem; }
     .lesson-label {
@@ -154,7 +152,6 @@
   </header>
 
   <main>
-    <!-- ================= ГЛАВНАЯ ================= -->
     <section id="page-home" class="page show">
       <section class="hero">
         <h1 data-i18n="hero_title">Бесплатное обучение искусственному интеллекту — для каждого человека, без исключений</h1>
@@ -240,7 +237,6 @@
       </section>
     </section>
 
-    <!-- ================= УРОК 1 ================= -->
     <section id="page-lesson1" class="page lesson">
       <div class="lesson-head">
         <span class="lesson-label" data-i18n="label1">Урок 1 из 5</span>
@@ -302,7 +298,6 @@
       </div>
     </section>
 
-    <!-- ================= УРОК 2 ================= -->
     <section id="page-lesson2" class="page lesson">
       <div class="lesson-head">
         <span class="lesson-label" data-i18n="label2">Урок 2 из 5</span>
@@ -348,7 +343,6 @@
       </div>
     </section>
 
-    <!-- ================= УРОК 3 ================= -->
     <section id="page-lesson3" class="page lesson">
       <div class="lesson-head">
         <span class="lesson-label" data-i18n="label3">Урок 3 из 5</span>
@@ -389,7 +383,6 @@
       </div>
     </section>
 
-    <!-- ================= УРОК 4 ================= -->
     <section id="page-lesson4" class="page lesson">
       <div class="lesson-head">
         <span class="lesson-label" data-i18n="label4">Урок 4 из 5</span>
@@ -430,7 +423,6 @@
       </div>
     </section>
 
-    <!-- ================= УРОК 5 ================= -->
     <section id="page-lesson5" class="page lesson">
       <div class="lesson-head">
         <span class="lesson-label" data-i18n="label5">Урок 5 из 5</span>
@@ -480,7 +472,6 @@
   <footer><span data-i18n="footer">AI for Everyone — образовательный проект. Не является юридическим лицом.</span></footer>
 
   <script>
-    // ===== Навигация =====
     const PAGES = ['home', 'lesson1', 'lesson2', 'lesson3', 'lesson4', 'lesson5'];
     function showPage(id) {
       PAGES.forEach(p => {
@@ -490,7 +481,6 @@
       window.scrollTo(0, 0);
     }
 
-    // Кнопка «Уроки»: открывает главную и прокручивает к программе курса
     function gotoLessons() {
       showPage('home');
       setTimeout(() => {
@@ -499,10 +489,8 @@
       }, 60);
     }
 
-    // Сайт всегда открывается с главной — пять уроков сразу видны
     showPage('home');
 
-    // ===== Переводы =====
     const I18N = {
       ru: {
         nav_home: 'Главная',
