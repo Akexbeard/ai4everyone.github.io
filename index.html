@@ -44,6 +44,7 @@
     .page { display: none; }
     .page.show { display: block; }
 
+    /* ===== ГЛАВНАЯ ===== */
     .hero { text-align: center; padding: 4.5rem 0 3rem; }
     .hero h1 { font-size: clamp(1.9rem, 4.5vw, 3rem); margin: 0 0 1.2rem; color: var(--accent); line-height: 1.25; }
     .hero .tagline { color: var(--muted); font-size: 1rem; max-width: 720px; margin: 0 auto; }
@@ -98,6 +99,7 @@
     .donate-box .copy-btn { position: absolute; right: .6rem; top: 50%; transform: translateY(-50%); }
     .warning { font-size: .85rem; color: var(--muted); text-align: left; max-width: 640px; margin: 0 auto; }
 
+    /* ===== УРОКИ ===== */
     .lesson { max-width: 760px; }
     .lesson-head { padding: 3rem 0 1rem; }
     .lesson-label {
@@ -152,6 +154,7 @@
   </header>
 
   <main>
+    <!-- ГЛАВНАЯ -->
     <section id="page-home" class="page show">
       <section class="hero">
         <h1 data-i18n="hero_title">Бесплатное обучение искусственному интеллекту — для каждого человека, без исключений</h1>
@@ -237,6 +240,7 @@
       </section>
     </section>
 
+    <!-- УРОК 1 -->
     <section id="page-lesson1" class="page lesson">
       <div class="lesson-head">
         <span class="lesson-label" data-i18n="label1">Урок 1 из 5</span>
@@ -279,7 +283,7 @@
         <li data-i18n="l4_q1">«Объясни, что такое нейросеть, как будто мне 10 лет»</li>
         <li data-i18n="l4_q2">«Придумай план ужина из того, что есть: яйца, рис, помидоры, сыр»</li>
         <li data-i18n="l4_q3">«Напиши поздравление с днём рождения для моей подруги, тёплое и не слишком длинное»</li>
-        <li data-i18n="l4_q4">«Переведи на английский: “Я буду рада вам помочь”»</li>
+        <li data-i18n="l4_q4">«Переведи на английский: &ldquo;Я буду рада вам помочь&rdquo;»</li>
         <li data-i18n="l4_q5">«Проверь это письмо на ошибки и предложи, как сделать его вежливее: …»</li>
       </ul>
 
@@ -298,6 +302,7 @@
       </div>
     </section>
 
+    <!-- УРОК 2 -->
     <section id="page-lesson2" class="page lesson">
       <div class="lesson-head">
         <span class="lesson-label" data-i18n="label2">Урок 2 из 5</span>
@@ -343,6 +348,7 @@
       </div>
     </section>
 
+    <!-- УРОК 3 -->
     <section id="page-lesson3" class="page lesson">
       <div class="lesson-head">
         <span class="lesson-label" data-i18n="label3">Урок 3 из 5</span>
@@ -383,6 +389,7 @@
       </div>
     </section>
 
+    <!-- УРОК 4 -->
     <section id="page-lesson4" class="page lesson">
       <div class="lesson-head">
         <span class="lesson-label" data-i18n="label4">Урок 4 из 5</span>
@@ -423,6 +430,7 @@
       </div>
     </section>
 
+    <!-- УРОК 5 -->
     <section id="page-lesson5" class="page lesson">
       <div class="lesson-head">
         <span class="lesson-label" data-i18n="label5">Урок 5 из 5</span>
@@ -472,29 +480,32 @@
   <footer><span data-i18n="footer">AI for Everyone — образовательный проект. Не является юридическим лицом.</span></footer>
 
   <script>
-    const PAGES = ['home', 'lesson1', 'lesson2', 'lesson3', 'lesson4', 'lesson5'];
+    // ===== Навигация =====
+    var PAGES = ['home', 'lesson1', 'lesson2', 'lesson3', 'lesson4', 'lesson5'];
     function showPage(id) {
-      PAGES.forEach(p => {
-        const el = document.getElementById('page-' + p);
+      PAGES.forEach(function (p) {
+        var el = document.getElementById('page-' + p);
         if (el) el.classList.toggle('show', p === id);
       });
       window.scrollTo(0, 0);
     }
 
+    // Кнопка УРОКИ: открывает главную и прокручивает к программе курса
     function gotoLessons() {
       showPage('home');
-      setTimeout(() => {
-        const el = document.getElementById('program');
+      setTimeout(function () {
+        var el = document.getElementById('program');
         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 60);
     }
 
+    // Сайт всегда открывается с главной
     showPage('home');
 
-    const I18N = {
+    // ===== Переводы =====
+    var I18N = {
       ru: {
-        nav_home: 'Главная',
-        nav_lessons: 'Уроки',
+        nav_home: 'Главная', nav_lessons: 'Уроки',
         hero_title: 'Бесплатное обучение искусственному интеллекту — для каждого человека, без исключений',
         hero_tagline: 'Образовательный проект · открытые материалы · без возрастных и технических барьеров',
         mission_t: 'Наша миссия',
@@ -506,18 +517,16 @@
         l3_name: 'ChatGPT в повседневных делах', l3_short: 'Письма, планы, рецепты, переводы',
         l4_name: 'Безопасность', l4_short: 'Дипфейки, мошенники, проверка фактов',
         l5_name: 'Что дальше', l5_short: 'План на месяц и самостоятельная практика',
-        c1_t: 'ChatGPT с нуля',       c1_p: 'Пошаговые уроки без технического жаргона.',
-        c2_t: 'Практические видео',   c2_p: 'Короткие ролики с реальными примерами.',
-        c3_t: 'Для пожилых 55+',      c3_p: 'Простые инструкции и поддержка сообщества.',
+        c1_t: 'ChatGPT с нуля', c1_p: 'Пошаговые уроки без технического жаргона.',
+        c2_t: 'Практические видео', c2_p: 'Короткие ролики с реальными примерами.',
+        c3_t: 'Для пожилых 55+', c3_p: 'Простые инструкции и поддержка сообщества.',
         c4_t: 'Цифровая грамотность', c4_p: 'Защита от дипфейков и основы безопасного ИИ.',
-        c5_t: 'Мультиязычность',      c5_p: 'Материалы на русском, английском и других языках.',
-        c6_t: 'Открытые лицензии',    c6_p: 'Все материалы доступны бесплатно и свободно.',
+        c5_t: 'Мультиязычность', c5_p: 'Материалы на русском, английском и других языках.',
+        c6_t: 'Открытые лицензии', c6_p: 'Все материалы доступны бесплатно и свободно.',
         start: 'Начать урок →',
         usage_t: 'Как мы используем поддержку', usage_p: 'Пожертвования идут на:',
-        u1: 'Запись и монтаж новых уроков',
-        u2: 'Хостинг и инфраструктуру платформы',
-        u3: 'Переводы материалов на другие языки',
-        u4: 'Печатные версии для пожилых людей',
+        u1: 'Запись и монтаж новых уроков', u2: 'Хостинг и инфраструктуру платформы',
+        u3: 'Переводы материалов на другие языки', u4: 'Печатные версии для пожилых людей',
         usage_note: '<strong>Мы публикуем отчёты каждый месяц — прозрачность важна.</strong>',
         donate_t: 'Поддержите проект', donate_p: 'Добровольные пожертвования в Bitcoin:',
         donate_warn: '⚠️ Никогда не сообщайте seed-фразу, приватный ключ или пароли. Пожертвования — только на указанный публичный адрес.',
@@ -527,9 +536,7 @@
         copy: 'Копировать', addr_copied: 'Адрес скопирован!', email_copied: 'E-mail скопирован!',
         l_back: '← На главную', n_prev: '← Предыдущий урок', n_next: 'Следующий урок →', n_finish: 'Завершить курс ✓',
         footer: 'AI for Everyone — образовательный проект. Не является юридическим лицом.',
-
-        label1: 'Урок 1 из 5',
-        l_title: 'Что такое ChatGPT и как с ним разговаривать',
+        label1: 'Урок 1 из 5', l_title: 'Что такое ChatGPT и как с ним разговаривать',
         l_lead: 'Этот урок займёт 10 минут. Никакой технической подготовки не нужно — только любопытство.',
         l1_h: 'ChatGPT — это собеседник, который знает очень много',
         l1_p1: 'Представьте себе очень начитанного знакомого. Он прочёл миллионы книг и статей, всегда бодр и никогда не устаёт от ваших вопросов. ChatGPT — это программа, которая ведёт себя так же: вы пишете ей вопрос, она отвечает обычными словами, как человек.',
@@ -547,15 +554,13 @@
         l4_q1: '«Объясни, что такое нейросеть, как будто мне 10 лет»',
         l4_q2: '«Придумай план ужина из того, что есть: яйца, рис, помидоры, сыр»',
         l4_q3: '«Напиши поздравление с днём рождения для моей подруги, тёплое и не слишком длинное»',
-        l4_q4: '«Переведи на английский: “Я буду рада вам помочь”»',
+        l4_q4: '«Переведи на английский: &ldquo;Я буду рада вам помочь&rdquo;»',
         l4_q5: '«Проверь это письмо на ошибки и предложи, как сделать его вежливее: …»',
         l5_t: 'Задание этого урока',
         l5_p: 'Задайте ChatGPT три любых вопроса из списка выше — или своих. А потом напишите ему: <strong>«объясни то же самое, но ещё проще и короче»</strong>. Заметьте, как меняется ответ. Это главная суперсила ChatGPT: он умеет подстраиваться под вас, если вы просите.',
         l6_b: 'Три правила безопасности.',
         l6_t: 'Первое: не сообщайте ChatGPT пароли, номера карт, паспортные данные — никогда и никому в чате. Второе: если ответ касается здоровья, денег или закона — перепроверяйте у специалиста, ИИ может ошибаться. Третье: если что-то в ответе выглядит подозрительно или слишком хорошо, чтобы быть правдой, — скорее всего, так и есть.',
-
-        label2: 'Урок 2 из 5',
-        n2_title: 'Просьбы, которые работают',
+        label2: 'Урок 2 из 5', n2_title: 'Просьбы, которые работают',
         n2_lead: 'Урок займёт 15 минут. Из него вы узнаете, как формулировать просьбы, чтобы получать ответы, которые действительно вам нужны.',
         n2_h1: 'Одна формула на все случаи',
         n2_p1: 'ChatGPT не умеет читать мысли. Он отвечает ровно на то, что вы написали. Поэтому качество ответа зависит от качества вопроса. Помните формулу из первого урока: <strong>кто я + что хочу + в каком виде хочу ответ</strong>.',
@@ -572,9 +577,7 @@
         n2_p3: 'Каждое уточнение делает ответ ближе к тому, что вам нужно. Это не ошибка, а нормальный рабочий процесс — так же уточняли бы задачу у живого помощника.',
         n2_task_t: 'Задание этого урока',
         n2_task_p: 'Возьмите любой вопрос, который вы задавали на прошлой неделе, и перепишите его по формуле: кто вы + чего хотите + в каком виде. Задайте обе версии ChatGPT и сравните ответы. Разница вас удивит.',
-
-        label3: 'Урок 3 из 5',
-        n3_title: 'ChatGPT в повседневных делах',
+        label3: 'Урок 3 из 5', n3_title: 'ChatGPT в повседневных делах',
         n3_lead: 'Урок займёт 15 минут. Здесь собраны бытовые ситуации, где ChatGPT экономит время и силы — от писем до рецептов.',
         n3_h1: 'Письма и сообщения',
         n3_p1: 'Самая частая бытовая задача: написать так, чтобы было вежливо, понятно и без ошибок. ChatGPT справляется отлично — нужно лишь описать ситуацию.',
@@ -590,9 +593,7 @@
         n3_warn: '<strong>Помните:</strong> про деньги, здоровье и право ChatGPT даёт только общую информацию. Финальное решение — за вами и за профессионалом.',
         n3_task_t: 'Задание этого урока',
         n3_task_p: 'Выберите одну бытовую задачу из своей недели — письмо, список, рецепт или вопрос о хобби — и решите её с помощью ChatGPT целиком: от первой просьбы до финального варианта. Засеките время: обычно уходит меньше пяти минут.',
-
-        label4: 'Урок 4 из 5',
-        n4_title: 'Безопасность: как не попасться',
+        label4: 'Урок 4 из 5', n4_title: 'Безопасность: как не попасться',
         n4_lead: 'Урок займёт 12 минут. ИИ — замечательный инструмент, но вокруг него появились и мошенники. Этот урок — ваша прививка.',
         n4_h1: 'ИИ — инструмент, а не оракул',
         n4_p1: 'ChatGPT отвечает уверенным тоном всегда — даже когда ошибается. Уверенный голос — не доказательство правды. Это главная мысль урока: <strong>проверяйте важное</strong>.',
@@ -607,9 +608,7 @@
         n4_warn: '<strong>Запомните три запретные вещи:</strong> не сообщать никому пароли и коды из SMS; не переводить деньги по просьбе из неожиданного звонка; не доверять медицинским и финансовым советам без проверки у специалиста.',
         n4_task_t: 'Задание этого урока',
         n4_task_p: 'Спросите у ChatGPT: «Какие признаки выдают фейковое видео, где знаменитость что-то рекламирует?» Прочитайте ответ и перескажите его словами кому-нибудь из близких. Пересказ — лучший способ запомнить.',
-
-        label5: 'Урок 5 из 5',
-        n5_title: 'Что дальше: учимся сами',
+        label5: 'Урок 5 из 5', n5_title: 'Что дальше: учимся сами',
         n5_lead: 'Финальный урок. Вы уже умеете главное — теперь закрепим навык и построим привычку.',
         n5_h1: 'План на первый месяц',
         n5_w1: '<strong>Неделя 1.</strong> Каждый день задавайте ChatGPT один бытовой вопрос: рецепт, письмо, список. Пять минут в день важнее одного «марафона».',
@@ -629,10 +628,8 @@
         n5_task_t: 'Финальное задание',
         n5_task_p: 'Попросите ChatGPT составить вам личный план развития на месяц: «Составь план на 4 недели, чтобы я научился пользоваться ИИ в своих ежедневных делах. Мне N лет, мои интересы: …» — и следуйте ему. Удачи!'
       },
-
       en: {
-        nav_home: 'Home',
-        nav_lessons: 'Lessons',
+        nav_home: 'Home', nav_lessons: 'Lessons',
         hero_title: 'Free AI education — for every person, no exceptions',
         hero_tagline: 'Educational project · open materials · no age or technical barriers',
         mission_t: 'Our Mission',
@@ -645,17 +642,15 @@
         l4_name: 'Safety', l4_short: 'Deepfakes, scammers, fact-checking',
         l5_name: 'What comes next', l5_short: 'A monthly plan and independent practice',
         c1_t: 'ChatGPT from Scratch', c1_p: 'Step-by-step lessons without technical jargon.',
-        c2_t: 'Practical Videos',     c2_p: 'Short clips with real-life examples.',
-        c3_t: 'For Seniors 55+',      c3_p: 'Simple instructions and community support.',
-        c4_t: 'Digital Literacy',     c4_p: 'Deepfake protection and safe AI basics.',
-        c5_t: 'Multilingual',         c5_p: 'Materials in Russian, English and other languages.',
-        c6_t: 'Open Licenses',        c6_p: 'All materials are free and openly licensed.',
+        c2_t: 'Practical Videos', c2_p: 'Short clips with real-life examples.',
+        c3_t: 'For Seniors 55+', c3_p: 'Simple instructions and community support.',
+        c4_t: 'Digital Literacy', c4_p: 'Deepfake protection and safe AI basics.',
+        c5_t: 'Multilingual', c5_p: 'Materials in Russian, English and other languages.',
+        c6_t: 'Open Licenses', c6_p: 'All materials are free and openly licensed.',
         start: 'Start the lesson →',
         usage_t: 'How We Use Support', usage_p: 'Donations go to:',
-        u1: 'Recording and editing new lessons',
-        u2: 'Hosting and platform infrastructure',
-        u3: 'Translating materials into other languages',
-        u4: 'Printed versions for seniors',
+        u1: 'Recording and editing new lessons', u2: 'Hosting and platform infrastructure',
+        u3: 'Translating materials into other languages', u4: 'Printed versions for seniors',
         usage_note: '<strong>We publish monthly reports — transparency matters.</strong>',
         donate_t: 'Support the Project', donate_p: 'Voluntary Bitcoin donations:',
         donate_warn: '⚠️ Never share your seed phrase, private keys or passwords. Donations — only to the public address shown.',
@@ -665,9 +660,7 @@
         copy: 'Copy', addr_copied: 'Address copied!', email_copied: 'E-mail copied!',
         l_back: '← Back to Home', n_prev: '← Previous lesson', n_next: 'Next lesson →', n_finish: 'Complete the course ✓',
         footer: 'AI for Everyone — an educational project. Not a legal entity.',
-
-        label1: 'Lesson 1 of 5',
-        l_title: 'What is ChatGPT and how to talk to it',
+        label1: 'Lesson 1 of 5', l_title: 'What is ChatGPT and how to talk to it',
         l_lead: 'This lesson takes 10 minutes. No technical background needed — just curiosity.',
         l1_h: 'ChatGPT is a conversational partner who knows a lot',
         l1_p1: 'Imagine a very well-read friend. They have read millions of books and articles, never get tired of your questions, and are always alert. ChatGPT behaves the same way: you type a question, it answers in plain language, like a human.',
@@ -691,9 +684,7 @@
         l5_p: 'Ask ChatGPT any three questions from the list above — or your own. Then tell it: <strong>“explain the same thing, but simpler and shorter.”</strong> Notice how the answer changes. This is ChatGPT’s main superpower: it adapts to you if you ask it to.',
         l6_b: 'Three safety rules.',
         l6_t: 'First: never share passwords, card numbers, or ID details with ChatGPT — or anyone in a chat. Second: if the answer relates to health, money, or law — double-check with a professional; AI can make mistakes. Third: if something seems suspicious or too good to be true, it probably is.',
-
-        label2: 'Lesson 2 of 5',
-        n2_title: 'Requests that work',
+        label2: 'Lesson 2 of 5', n2_title: 'Requests that work',
         n2_lead: 'This lesson takes 15 minutes. You will learn how to phrase requests so you get the answers you actually need.',
         n2_h1: 'One formula for every situation',
         n2_p1: 'ChatGPT cannot read minds. It answers exactly what you wrote. That is why the quality of the answer depends on the quality of the question. Remember the formula from lesson one: <strong>who I am + what I want + in what format I want the answer</strong>.',
@@ -710,9 +701,7 @@
         n2_p3: 'Each clarification brings the answer closer to what you need. This is not a mistake — it is the normal working process, just like refining a task with a live assistant.',
         n2_task_t: 'This lesson’s task',
         n2_task_p: 'Take any question you asked last week and rewrite it using the formula: who you are + what you want + in what format. Ask both versions of ChatGPT and compare the answers. The difference will surprise you.',
-
-        label3: 'Lesson 3 of 5',
-        n3_title: 'ChatGPT in everyday life',
+        label3: 'Lesson 3 of 5', n3_title: 'ChatGPT in everyday life',
         n3_lead: 'This lesson takes 15 minutes. Here are everyday situations where ChatGPT saves time and effort — from emails to recipes.',
         n3_h1: 'Emails and messages',
         n3_p1: 'The most common everyday task: write something polite, clear and correct. ChatGPT does this well — you only need to describe the situation.',
@@ -728,9 +717,7 @@
         n3_warn: '<strong>Remember:</strong> on money, health and law, ChatGPT only gives general information. The final decision is yours and your professional’s.',
         n3_task_t: 'This lesson’s task',
         n3_task_p: 'Pick one everyday task from your week — an email, a list, a recipe or a hobby question — and solve it entirely with ChatGPT: from the first request to the final version. Time yourself: it usually takes less than five minutes.',
-
-        label4: 'Lesson 4 of 5',
-        n4_title: 'Safety: how not to get caught',
+        label4: 'Lesson 4 of 5', n4_title: 'Safety: how not to get caught',
         n4_lead: 'This lesson takes 12 minutes. AI is a wonderful tool, but scammers have appeared around it too. This lesson is your vaccine.',
         n4_h1: 'AI is a tool, not an oracle',
         n4_p1: 'ChatGPT always answers in a confident tone — even when it is wrong. A confident voice is not proof of truth. That is the main idea of this lesson: <strong>verify what matters</strong>.',
@@ -745,9 +732,7 @@
         n4_warn: '<strong>Remember three forbidden things:</strong> never share passwords or SMS codes with anyone; never transfer money because of an unexpected call; never trust medical or financial advice without checking with a professional.',
         n4_task_t: 'This lesson’s task',
         n4_task_p: 'Ask ChatGPT: “What signs reveal a fake video where a celebrity endorses something?” Read the answer and retell it in your own words to someone close. Retelling is the best way to remember.',
-
-        label5: 'Lesson 5 of 5',
-        n5_title: 'What comes next: learning on your own',
+        label5: 'Lesson 5 of 5', n5_title: 'What comes next: learning on your own',
         n5_lead: 'The final lesson. You already know the essentials — now let’s turn the skill into a habit.',
         n5_h1: 'A plan for your first month',
         n5_w1: '<strong>Week 1.</strong> Ask ChatGPT one everyday question each day: a recipe, an email, a list. Five minutes a day beats one “marathon.”',
@@ -769,15 +754,15 @@
       }
     };
 
-    let currentLang = localStorage.getItem('lang') || 'ru';
+    var currentLang = localStorage.getItem('lang') || 'ru';
 
     function applyLang(lang) {
       document.documentElement.lang = lang;
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
+      document.querySelectorAll('[data-i18n]').forEach(function (el) {
+        var key = el.getAttribute('data-i18n');
         if (I18N[lang][key] !== undefined) el.innerHTML = I18N[lang][key];
       });
-      document.getElementById('lang-btn').textContent = lang === 'ru' ? 'EN' : 'RU';
+      document.getElementById('lang-btn').textContent = (lang === 'ru') ? 'EN' : 'RU';
       localStorage.setItem('lang', lang);
       currentLang = lang;
     }
@@ -787,8 +772,10 @@
     }
 
     function copyText(id, alertKey) {
-      const el = document.getElementById(id);
-      navigator.clipboard.writeText(el.innerText).then(() => alert(I18N[currentLang][alertKey]));
+      var el = document.getElementById(id);
+      navigator.clipboard.writeText(el.innerText).then(function () {
+        alert(I18N[currentLang][alertKey]);
+      });
     }
 
     applyLang(currentLang);
