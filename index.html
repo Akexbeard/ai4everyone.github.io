@@ -800,5 +800,18 @@
 
     applyLang(currentLang);
   </script>
-</body>
+  <script>
+(function(){
+  if (document.getElementById('support')) return;
+  var hs = document.querySelectorAll('h2, h3');
+  for (var i = 0; i < hs.length; i++) {
+    if (hs[i].textContent.indexOf('Как мы используем поддержку') !== -1) {
+      var s = hs[i].closest('section') || hs[i].parentNode;
+      s.id = 'support';
+      break;
+    }
+  }
+})();
+</script>
+</body>  
 </html>
